@@ -46,6 +46,16 @@ async function send(request, env) {
       <a href="https://www.hsbcbel.com" style="display:inline-block;background:#DB0011;color:#fff;text-decoration:none;padding:11px 18px;font:600 13px Arial,sans-serif">Log on</a>
       <p style="margin:18px 0 0;font:12px/1.6 Arial,sans-serif;color:#6b7280">Payments are free by SEPA in the euro area. Dollar transfers go out by ACH.</p>
     `);
+  } else if (kind === 'login') {
+    if (!code) return json({ error: 'Missing code' }, 400);
+    subject = `${code} is your HSBC Belgium log on code`;
+    text = `Your log on code is ${code}.\n\nEnter it at www.hsbcbel.com to finish signing in.`;
+    html = shell(`
+      <h1 style="margin:0 0 12px;font:600 20px/1.3 Arial,sans-serif;color:#111">Log on code</h1>
+      <p style="margin:0 0 16px;font:14px/1.6 Arial,sans-serif;color:#333">Enter this code to finish signing in. It expires in 5 minutes.</p>
+      <div style="font:600 32px/1 Arial,sans-serif;letter-spacing:8px;background:#f3f4f6;border-left:3px solid #DB0011;padding:16px 18px;margin:0 0 16px">${esc(code)}</div>
+      <p style="margin:0;font:12px/1.6 Arial,sans-serif;color:#6b7280">If you did not try to log on, someone may have your password. Change it.</p>
+    `);
   } else if (kind === 'reset') {
     if (!code) return json({ error: 'Missing code' }, 400);
     subject = `${code} is your HSBC Belgium code`;
