@@ -1,4 +1,4 @@
-const KEY='hsbc_be_v8',BUILD='v14';
+const KEY='hsbc_be_v8',BUILD='v15';
 const mkIban=()=>'BE'+String(Math.floor(Math.random()*90)+10)+' '+(Math.floor(Math.random()*9000)+1000)+' '+(Math.floor(Math.random()*9000)+1000)+' '+(Math.floor(Math.random()*9000)+1000);
 const seed={users:[
  {id:'u1',role:'user',name:'James Whitfield',cust:'44719822',email:'james@hsbcbel.com',pass:'belgium1',pin:'1234',frozen:{},
@@ -226,7 +226,6 @@ function accountsView(u){
  const cur=[...new Set(u.accounts.map(a=>a.cur))];
  const blkd=u.accounts.filter(a=>isBlocked(u.id,a.id)).map(a=>a.cur);
  return `<h1>Your accounts</h1><div class="cust" style="margin-bottom:10px">Customer number ${esc(u.cust)}</div>
- <div class="dbg">build ${BUILD} · me=${esc(u.id)} · users=${s.users.length} · blocked: ${blkd.length?esc(blkd.join(',')):'none'}</div>
  ${blkd.length?`<div class="err on" style="margin-bottom:10px">Transfers blocked on ${blkd.join(', ')}. Payments will go pending.</div>`:''}
  <div class="box" style="margin-bottom:12px"><div class="cust">Total balance</div>${cur.map(c=>`<div class="big" style="margin:2px 0 0;font-size:19px">${money(curTotal(u,c),c)}</div>`).join('')||'<div class="big" style="font-size:19px">€0,00</div>'}</div>
  ${u.accounts.map(a=>`<div class="acct"><div><b>${esc(a.label)}${isBlocked(u.id,a.id)?'<span class="tag">blocked</span>':''}</b><small class="rail">${railName(a.cur==='USD'?'ach':'sepa')}</small><br><small class="mono">${a.cur==='USD'?'Routing '+esc(a.routing)+' · acct '+esc(a.acct):esc(a.iban)}</small></div><div class="right"><b class="${bal(u,a)<0?'neg':''}">${money(bal(u,a),a.cur)}</b><br><button class="lnk" onclick="openAcct('${a.id}')">View</button></div></div>`).join('')||'<div class="cust">No accounts yet.</div>'}
@@ -262,7 +261,6 @@ function payView(u){
   <button class="btn full" onclick="review()">Continue</button>`;
  const blocked=isBlocked(u.id,pay.acc);
  return `<button class="lnk" style="margin-bottom:8px" onclick="pay.step='amount';render()">← Edit</button>${steps}
- <div class="dbg">build ${BUILD} · me=${esc(u.id)} · acc=${esc(pay.acc)} · blocked=${blocked}</div>
  <h1>Check and confirm</h1><div class="cust" style="margin-bottom:10px">Nothing has moved yet.</div>
  ${blocked?'<div class="err on" style="margin-bottom:10px">Transfers are blocked on this account. This payment will go pending.</div>':''}
  <div class="box"><div class="cust">Amount</div><div class="big">${money(+pay.amt,a.cur)}</div>
