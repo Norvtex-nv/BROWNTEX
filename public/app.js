@@ -1,9 +1,9 @@
-const KEY='hsbc_be_v8',BUILD='v15';
+const KEY='aion_bank_v1',BUILD='v17';
 const mkIban=()=>'BE'+String(Math.floor(Math.random()*90)+10)+' '+(Math.floor(Math.random()*9000)+1000)+' '+(Math.floor(Math.random()*9000)+1000)+' '+(Math.floor(Math.random()*9000)+1000);
 const seed={users:[
- {id:'u1',role:'user',name:'James Whitfield',cust:'44719822',email:'james@hsbcbel.com',pass:'belgium1',pin:'1234',frozen:{},
-  accounts:[{id:'a1',label:'HSBC euro current account',kind:'current',cur:'EUR',iban:'BE68 5390 0754 7034',bic:'HSBCBEBB',last4:'7034',open:2354.51},
-            {id:'a2',label:'HSBC dollar savings',kind:'savings',cur:'USD',routing:'021000021',acct:'48291137',last4:'1137',open:8800.00}],
+ {id:'u1',role:'user',name:'Jonas Verhoeven',cust:'44719822',email:'jonas@aionbank.finance',pass:'aionbank1',pin:'1234',frozen:{},
+  accounts:[{id:'a1',label:'Euro account',kind:'current',cur:'EUR',iban:'BE68 5390 0754 7034',bic:'AIONBEBB',last4:'7034',open:2354.51},
+            {id:'a2',label:'Dollar account',kind:'savings',cur:'USD',routing:'021000021',acct:'48291137',last4:'1137',open:8800.00}],
   payees:[{id:'p1',rail:'sepa',name:'Marta Silva',iban:'DE89 3704 0044 0532 0130 00',bic:'COBADEFFXXX'},
           {id:'p2',rail:'sepa',name:'Commune d\u2019Ixelles',iban:'BE71 0961 2345 6769',bic:'GEBABEBB'},
           {id:'p3',rail:'ach',name:'Ellie Marsh',routing:'011401533',acct:'48291137'},
@@ -11,24 +11,24 @@ const seed={users:[
   tx:[{id:'t1',m:'Delhaize',d:'2026-12-05',a:'a1',v:-42.18,cat:'Groceries'},{id:'t2',m:'Interest',d:'2026-11-30',a:'a2',v:12.40,cat:'Interest'},
       {id:'t3',m:'Salary — Meridian SA',d:'2026-11-28',a:'a1',v:3100.00,cat:'Income'},{id:'t4',m:'Café Belga',d:'2026-11-26',a:'a1',v:-4.35,cat:'Eating out'},
       {id:'t5',m:'STIB',d:'2026-11-25',a:'a1',v:-2.80,cat:'Transport'},{id:'t6',m:'Rent',d:'2026-11-24',a:'a1',v:-1250.00,cat:'Housing'}]},
- {id:'u2',role:'user',name:'Sophie Marchetti',cust:'44720193',email:'sophie@hsbcbel.com',pass:'belgium1',pin:'1234',frozen:{},
-  accounts:[{id:'b1',label:'HSBC euro current account',kind:'current',cur:'EUR',iban:'BE62 5100 0754 7061',bic:'HSBCBEBB',last4:'7061',open:1120.00},
-            {id:'b2',label:'HSBC dollar savings',kind:'savings',cur:'USD',routing:'021000021',acct:'66140228',last4:'0228',open:14250.00}],
+ {id:'u2',role:'user',name:'Sofie De Clercq',cust:'44720193',email:'sofie@aionbank.finance',pass:'aionbank1',pin:'1234',frozen:{},
+  accounts:[{id:'b1',label:'Euro account',kind:'current',cur:'EUR',iban:'BE62 5100 0754 7061',bic:'AIONBEBB',last4:'7061',open:1120.00},
+            {id:'b2',label:'Dollar account',kind:'savings',cur:'USD',routing:'021000021',acct:'66140228',last4:'0228',open:14250.00}],
   payees:[{id:'q1',rail:'sepa',name:'Marta Silva',iban:'DE89 3704 0044 0532 0130 00',bic:'COBADEFFXXX'}],
   tx:[{id:'s1',m:'Multipharma',d:'2026-12-06',a:'b1',v:-18.99,cat:'Health'},{id:'s2',m:'Salary — Northgate Studio',d:'2026-11-29',a:'b1',v:2450.00,cat:'Income'},
       {id:'s3',m:'Proximus',d:'2026-11-27',a:'b1',v:-31.00,cat:'Bills'},{id:'s4',m:'Interest',d:'2026-11-30',a:'b2',v:21.30,cat:'Interest'}]},
- {id:'u3',role:'user',name:'Daniel Okafor',cust:'44720648',email:'daniel@hsbcbel.com',pass:'belgium1',pin:'1234',frozen:{},
-  accounts:[{id:'c1',label:'HSBC euro current account',kind:'current',cur:'EUR',iban:'BE45 0011 6200 7741',bic:'HSBCBEBB',last4:'7741',open:640.25}],
-  payees:[{id:'r1',rail:'sepa',name:'Kestrel Logistics',iban:'BE29 6016 1331 9268',bic:'HSBCBEBB'}],
+ {id:'u3',role:'user',name:'Mehdi Ouattara',cust:'44720648',email:'mehdi@aionbank.finance',pass:'aionbank1',pin:'1234',frozen:{},
+  accounts:[{id:'c1',label:'Euro account',kind:'current',cur:'EUR',iban:'BE45 0011 6200 7741',bic:'AIONBEBB',last4:'7741',open:640.25}],
+  payees:[{id:'r1',rail:'sepa',name:'Kestrel Logistics',iban:'BE29 6016 1331 9268',bic:'AIONBEBB'}],
   tx:[{id:'d1',m:'Brico',d:'2026-12-04',a:'c1',v:-86.40,cat:'Home'},{id:'d2',m:'Salary — Kestrel Logistics',d:'2026-11-28',a:'c1',v:1980.00,cat:'Income'},
       {id:'d3',m:'Q8 petrol',d:'2026-11-26',a:'c1',v:-54.10,cat:'Transport'}]},
- {id:'u0',role:'admin',name:'Administrator',cust:'00000001',email:'admin@hsbcbel.com',pass:'belgium1',pin:'0000',frozen:{},accounts:[],payees:[],tx:[]}]};
+ {id:'u0',role:'admin',name:'Administrator',cust:'00000001',email:'admin@aionbank.finance',pass:'aionbank1',pin:'0000',frozen:{},accounts:[],payees:[],tx:[]}]};
 const branches=[
- {n:'Brussels — Avenue Louise',a:'Avenue Louise 149, 1050 Brussels',p:'Tel +32 2 626 21 11',h:'Mon–Fri 9:00–17:00 · Sat closed',open:true},
- {n:'Brussels — Régent',a:'Boulevard du Régent 35, 1000 Brussels',p:'Tel +32 2 511 00 00',h:'Mon–Fri 9:00–16:30 · Sat closed',open:true},
+ {n:'Brussels — Centre',a:'Boulevard du Roi Albert II 6, 1000 Brussels',p:'Tel +32 2 588 21 00',h:'Mon–Fri 9:00–17:00 · Sat closed',open:true},
+ {n:'Brussels — Louise',a:'Avenue Louise 149, 1050 Brussels',p:'Tel +32 2 626 21 11',h:'Mon–Fri 9:00–16:30 · Sat closed',open:true},
  {n:'Antwerp — Meir',a:'Meir 78, 2000 Antwerp',p:'Tel +32 3 232 40 60',h:'Mon–Fri 9:00–16:00 · Sat 9:00–12:30',open:false}];
 let s=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
-let meId=sessionStorage.getItem('hsbc_sess')||null;
+let meId=sessionStorage.getItem('aion_sess')||null;
 let view='home',filter='all',detail=null,adminPick=null,homeTab='Personal',mode='login',rst={step:'email',email:'',code:''},otp={id:null,email:'',code:''};
 let pay={step:'account',acc:null,rail:null,pid:null,amt:'',ref:'',date:'',pid_ref:''};
 const $=id=>document.getElementById(id),SYM={EUR:'€',USD:'$'};
@@ -49,19 +49,21 @@ async function mail(kind,to,data){
  catch(e){return false;}
 }
 const heroCopy={
- Personal:['Open up a world of opportunity','Euro current accounts and dollar savings, with SEPA and ACH transfers built in.'],
- Premier:['Banking for a bigger picture','A dedicated relationship manager and preferential rates from €100,000 saved.'],
- Advance:['Get more from your money','No monthly fee, an interest-free buffer and a linked savings account.'],
- Business:['Built for the way you trade','Business accounts with free accounting software and same-day payments.'],
- 'Private banking':['Discretion, by design','Private banking for €5m plus, with lending against portfolios.']};
-function cookies(){if(localStorage.getItem('hsbc_ck'))return;$('cookiebar').innerHTML=`<div class="cookie"><p>We use a small amount of local storage to keep you signed in and remember your data on this device.</p><button onclick="ck()">Accept</button></div>`;}
-function ck(){localStorage.setItem('hsbc_ck','1');$('cookiebar').innerHTML='';}
+ Personal:['One app for the money you move','Euro and dollar accounts under one login, with SEPA and ACH transfers built in.'],
+ Everyday:['Everyday banking, handled','Payments, statements and card controls in one place, no branch visit.'],
+ Plus:['A little more for 4.90 a month','Travel cover, higher limits and priority support on the Plus plan.'],
+ Business:['Accounts built for trading','Multi-currency accounts with same-day settlement and free accounting.'],
+ Private:['Discretion, by design','Relationship banking for portfolios above 5 million.']};
+function cookies(){if(localStorage.getItem('aion_ck'))return;$('cookiebar').innerHTML=`<div class="cookie"><p>We use a small amount of local storage to keep you signed in and remember your data on this device.</p><button onclick="ck()">Accept</button></div>`;}
+function ck(){localStorage.setItem('aion_ck','1');$('cookiebar').innerHTML='';}
 let idle;
 function resetIdle(){clearTimeout(idle);if(!me())return;idle=setTimeout(()=>{if(me())logoff('You were signed out after 20 minutes of inactivity.');},20*60*1000);}
 ['click','keydown','scroll','touchstart'].forEach(e=>document.addEventListener(e,resetIdle,{passive:true}));
 function boot(){
- reload();let u=me();
- if(u&&isSusp(u.id)){meId=null;sessionStorage.removeItem('hsbc_sess');clearTimeout(idle);showSusp(u);u=null;}
+ reload();
+ if(meId&&!me()){meId=null;sessionStorage.removeItem('aion_sess');}
+ let u=me();
+ if(u&&isSusp(u.id)){meId=null;sessionStorage.removeItem('aion_sess');clearTimeout(idle);showSusp(u);u=null;}
  if(!u){$('hd').style.display='none';$('shell').innerHTML=homeView();return;}
  $('hd').style.display='';
  $('hdright').innerHTML=`<div class="who">${esc(u.name)}</div><div class="av">${esc(u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div><button class="off" onclick="logoff()">Log off</button>`;
@@ -76,38 +78,41 @@ function actionHeader(){
  return `<div class="ahead"><div class="ah ${view==='home'?'on':''}" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg>Home</div>${items.map(([k,l,ic])=>`<div class="ah ${view===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ic}</svg>${l}</div>`).join('')}</div>`;
 }
 function go(v){view=v;detail=null;if(v==='pay')pay={step:'account',acc:null,rail:null,pid:null,amt:'',ref:'',date:'',pid_ref:''};boot();}
+const MARK=`<span class="mark">A</span>`;
 function homeView(){
  const u=me();if(!u)return guestHome();
- return `<div class="hero"><div class="herotxt"><h1>Good to see you, ${esc(u.name.split(' ')[0])}</h1><p>Euro current account and dollar savings. Send euros by SEPA, dollars by ACH.</p><button class="cta" onclick="go('pay')">Pay someone</button><button class="ghost" onclick="go('accounts')">Accounts</button></div>
+ return `<div class="hero"><div class="herotxt"><h1>Good to see you, ${esc(u.name.split(' ')[0])}</h1><p>Euro and dollar accounts, one login. Send euros by SEPA, dollars by ACH.</p><button class="cta" onclick="go('pay')">Pay someone</button><button class="ghost" onclick="go('accounts')">Accounts</button></div>
  <div class="herocard"><div class="card"><h2>Your accounts</h2><p class="sub">Customer number ${esc(u.cust)}</p>
- ${u.accounts.map(a=>`<div class="mini"><span>${esc(a.label)}<br><small class="rail">${railName(a.cur==='USD'?'ach':'sepa')}</small></span><b class="${bal(u,a)<0?'neg':''}">${money(bal(u,a),a.cur)}</b></div>`).join('')||'<div class="cust">No accounts yet.</div>'}</div></div></div>
- <div class="sec"><h3>Everyday banking</h3><p class="lede">Sorted in the app, backed by people when you want them.</p><div class="prods">
- <div class="prod" onclick="toast('Euro current account — SEPA transfers, no monthly fee.')"><div class="kicker">Current · EUR</div><b>Euro current account</b><span>SEPA payments by IBAN and BIC, fee-free in the euro area.</span></div>
- <div class="prod" onclick="toast('Dollar savings — 4.00% AER variable, ACH withdrawals.')"><div class="kicker">Savings · USD</div><b>Dollar savings</b><span>US routing and account number, ACH in and out.</span></div>
- <div class="prod" onclick="toast('Mortgages — from 4.19% fixed for 2 years, 60% LTV.')"><div class="kicker">Mortgage</div><b>Remortgage deals</b><span>Fixed rates from 4.19%, free valuation.</span></div></div></div>
- <div class="rates"><b>Today's rates</b><br>Savings up to 4.00% AER · <a href="#">see all</a></div>${footer()}`;
+ <div class="totline"><span>Total in euro</span><b>${money(curTotal(u,'EUR'),'EUR')}</b></div>
+ ${u.accounts.map(a=>`<div class="mini"><span>${esc(a.label)}<br><small class="rail">${a.cur==='USD'?'•••• '+esc(a.acct.slice(-4)):esc(a.iban)}</small></span><b class="${bal(u,a)<0?'neg':''}">${money(bal(u,a),a.cur)}</b></div>`).join('')||'<div class="cust">No accounts yet.</div>'}
+ <a class="lnk" onclick="go('accounts')">View all accounts →</a></div></div></div>
+ <div class="sec"><h3>Everyday banking</h3><p class="lede">Handled in the app, backed by people when you want them.</p><div class="prods">
+ <div class="prod" onclick="toast('Euro account — SEPA transfers, no monthly fee.')"><div class="kicker">Account · EUR</div><b>Euro account</b><span>SEPA payments by IBAN and BIC, free across the euro area.</span></div>
+ <div class="prod" onclick="toast('Dollar account — ACH in and out, 3.10% AER.')"><div class="kicker">Account · USD</div><b>Dollar account</b><span>US routing and account number, ACH in and out.</span></div>
+ <div class="prod" onclick="toast('Everyday Plus — 4.90 a month, cancel anytime.')"><div class="kicker">Plus</div><b>Everyday Plus</b><span>Monthly plan with travel cover and higher limits.</span></div></div></div>
+ <div class="rates"><b>Today's rates</b><br>Savings up to 3.10% AER · <a href="#">see all</a></div>${footer()}`;
 }
 function guestHome(){
  const [h,p]=heroCopy[homeTab];
- return `<div class="util"><div>Contact</div></div>
- <div class="nav"><div class="navtop"><div class="brand" onclick="boot()"><svg viewBox="0 0 40 40" width="22" height="22"><polygon points="0,20 13,7 13,33" fill="#DB0011"/><polygon points="40,20 27,7 27,33" fill="#DB0011"/></svg><span>HSBC</span></div></div>
+ return `<div class="nav"><div class="navtop"><div class="brand" onclick="boot()">${MARK}<span>Aionbank</span></div></div>
  <div class="tabs">${Object.keys(heroCopy).map(t=>`<div class="tab ${homeTab===t?'on':''}" onclick="homeTab='${t}';boot()">${t}</div>`).join('')}</div>
+ <button class="contact-btn" onclick="showContact()">Contact</button>
  <button class="logon-btn" onclick="$('em').focus()">Log on</button></div>
- <div class="hero"><div class="herotxt"><h1>${h}</h1><p>${p}</p><button class="cta" onclick="openReg()">Create account</button></div>
+ <div class="hero"><div class="herotxt"><h1>${h}</h1><p>${p}</p><button class="cta" onclick="openReg()">Open an account</button></div>
  <div class="herocard"><div class="card" id="authcard">${authCard()}</div></div></div>
  <div class="quick">
  <div class="q" onclick="payFromHome()"><svg viewBox="0 0 24 24"><path d="M3 12h14M12 6l6 6-6 6"/></svg>Pay</div>
  <div class="q" onclick="goAuth('tx')"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Statements</div>
  <div class="q" onclick="goAuth('cards')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>Cards</div>
- <div class="q" onclick="goAuth('branches')"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Branch</div></div>
- <div class="sec"><h3>Everyday banking</h3><p class="lede">Sorted in the app, backed by people when you want them.</p><div class="prods">
- <div class="prod" onclick="toast('Euro current account — SEPA transfers, no monthly fee.')"><div class="kicker">Current · EUR</div><b>Euro current account</b><span>SEPA payments by IBAN and BIC, fee-free in the euro area.</span></div>
- <div class="prod" onclick="toast('Dollar savings — 4.00% AER variable, ACH withdrawals.')"><div class="kicker">Savings · USD</div><b>Dollar savings</b><span>US routing and account number, ACH in and out.</span></div>
- <div class="prod" onclick="toast('Mortgages — from 4.19% fixed for 2 years, 60% LTV.')"><div class="kicker">Mortgage</div><b>Remortgage deals</b><span>Fixed rates from 4.19%, free valuation.</span></div></div></div>
- <div class="rates"><b>Today's rates</b><br>Savings up to 4.00% AER · <a href="#">see all</a></div>${footer()}`;
+ <div class="q" onclick="goAuth('branches')"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Support</div></div>
+ <div class="sec"><h3>Everyday banking</h3><p class="lede">Handled in the app, backed by people when you want them.</p><div class="prods">
+ <div class="prod" onclick="toast('Euro account — SEPA transfers, no monthly fee.')"><div class="kicker">Account · EUR</div><b>Euro account</b><span>SEPA payments by IBAN and BIC, free across the euro area.</span></div>
+ <div class="prod" onclick="toast('Dollar account — ACH in and out, 3.10% AER.')"><div class="kicker">Account · USD</div><b>Dollar account</b><span>US routing and account number, ACH in and out.</span></div>
+ <div class="prod" onclick="toast('Everyday Plus — 4.90 a month, cancel anytime.')"><div class="kicker">Plus</div><b>Everyday Plus</b><span>Monthly plan with travel cover and higher limits.</span></div></div></div>
+ <div class="rates"><b>Today's rates</b><br>Savings up to 3.10% AER · <a href="#">see all</a></div>${footer()}`;
 }
 function authCard(){
- if(mode==='register')return `<h2>Create account</h2><p class="sub">Takes a minute. No documents needed.</p>
+ if(mode==='register')return `<h2>Open an account</h2><p class="sub">Takes a minute. No documents needed.</p>
  <label for="rn">Full name</label><input id="rn" placeholder="First and last name" autocomplete="name">
  <label for="em">Email</label><input id="em" placeholder="Your email" autocomplete="email">
  <label for="pw">Password</label><div class="pw"><input id="pw" type="password" placeholder="At least 6 characters" autocomplete="new-password"><button onclick="togglePw()" id="pwbtn">SHOW</button></div>
@@ -118,22 +123,25 @@ function authCard(){
  <label for="em">Email</label><input id="em" placeholder="Your email" autocomplete="username">
  <label for="pw">Password</label><div class="pw"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button onclick="togglePw()" id="pwbtn">SHOW</button></div>
  <button class="go" onclick="logon()">Continue</button><div class="err" id="err"></div>
- <div class="links"><a onclick="forgot()">Forgotten details</a><a onclick="openReg()">Create account</a></div>`;
+ <div class="links"><a onclick="forgot()">Forgotten details</a><a onclick="openReg()">Open an account</a></div>`;
 }
 function openReg(){mode='register';const c=$('authcard');if(c){c.innerHTML=authCard();$('rn').focus();}}
 function openLogin(){mode='login';const c=$('authcard');if(c){c.innerHTML=authCard();$('em').focus();}}
-function footer(){return `<footer><div class="cols"><div><a href="#">Accounts</a><br><a href="#">Savings</a><br><a href="#">Cards</a></div><div><a href="#">Mortgages</a><br><a href="#">Loans</a><br><a href="#">Investing</a></div><div><a onclick="openReg()">Create account</a><br><a onclick="toast('Security centre — not built yet.')">Security</a><br><a href="#">Help</a></div></div><div class="fine">HSBC Bank plc — Belgium branch, Avenue Louise 149, 1050 Brussels. VAT BE 0413.902.510.<br>Branding belongs to HSBC Holdings plc. Rates illustrative. Data is stored on this device.</div></footer>`;}
+function footer(){return `<footer><div class="cols"><div><a href="#">Accounts</a><br><a href="#">Savings</a><br><a href="#">Cards</a></div><div><a href="#">Loans</a><br><a href="#">Investing</a><br><a href="#">Help</a></div><div><a onclick="openReg()">Open an account</a><br><a onclick="goAuth('security')">Security</a></div></div><div class="fine">Aionbank · Brussels. An independent build; branding belongs to Aion Bank. Rates illustrative. Data is stored on this device.</div></footer>`;}
 function payFromHome(){if(!me()){toast('Log on to send money.');const e=$('em');if(e)e.focus();return;}go('pay');}
 function goAuth(v){if(!me()){toast('Log on first.');const e=$('em');if(e)e.focus();return;}go(v);}
 function togglePw(){const p=$('pw'),b=$('pwbtn');if(!p)return;const h=p.type==='password';p.type=h?'text':'password';b.textContent=h?'HIDE':'SHOW';}
-function showSusp(u){$('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div><h2>Account Suspended</h2><p>Dear Customer, we have discovered suspicious activities on your account. An unauthorized IP address attempted to carry out a transaction on your account. Consequently, your account has been flagged by our risk assessment department. kindly visit our nearest branch with your identification card and utility bill to confirm your identity before it can be reactivated via Email: contact@hsbcbel.com</p><button class="ok" onclick="closeModal()">OK</button></div></div>`;}
+function showSusp(u){$('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring" style="border-color:#e5484d"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div><h2>Account suspended</h2><p>Dear Customer, we have discovered suspicious activity on your account. An unauthorised IP address attempted a transaction, so the account has been flagged by our risk team. Visit your nearest branch with your ID card and a utility bill to confirm your identity, or write to queries@aionbank.finance.</p><button class="ok" onclick="closeModal()">OK</button></div></div>`;}
 function closeModal(){$('modal').innerHTML='';}
+function showContact(){
+ $('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><h2>Contact us</h2><p>Queries, account questions and branch appointments.</p><div class="field"><label>Email</label><input value="queries@aionbank.finance" readonly onclick="this.select()"></div><p style="margin:0 0 4px;font-size:12px">Mon–Fri, 9:00–17:00 CET. Replies within one working day.</p><button class="ok" onclick="location.href='mailto:queries@aionbank.finance'">Open mail app</button><button class="ok" style="background:#fff;color:#111;border-color:#c9c9c9" onclick="closeModal()">Close</button></div></div>`;
+}
 function showOtp(){
- $('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring" style="border-color:#DB0011"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#DB0011" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+ $('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0C0D0B" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
  <h2>Enter your code</h2><p>We sent a 6-digit code to <b>${esc(otp.email)}</b>. It expires in 5 minutes.</p>
  <div class="field"><label>Code</label><input id="otpIn" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
  <button class="ok" onclick="checkOtp()">Continue</button>
- <button class="ok" style="background:#fff" onclick="resendOtp()">Send a new code</button></div></div>`;
+ <button class="ok" style="background:#fff;color:#111;border-color:#c9c9c9" onclick="resendOtp()">Send a new code</button></div></div>`;
  setTimeout(()=>{const i=$('otpIn');if(i)i.focus();},60);
 }
 function checkOtp(){
@@ -141,8 +149,8 @@ function checkOtp(){
  const u=user(otp.id);if(!u)return closeModal();
  closeModal();
  if(isSusp(u.id)){showSusp(u);return;}
- sessionStorage.removeItem('hsbc_fail');sessionStorage.removeItem('hsbc_lock');
- meId=u.id;sessionStorage.setItem('hsbc_sess',u.id);
+ sessionStorage.removeItem('aion_fail');sessionStorage.removeItem('aion_lock');
+ meId=u.id;sessionStorage.setItem('aion_sess',u.id);
  view=u.role==='admin'?'admin':'home';detail=null;mode='login';boot();toast('Signed in as '+u.name);
 }
 function resendOtp(){
@@ -153,8 +161,8 @@ function forgot(){rst={step:'email',email:'',code:''};drawRst();}
 function drawRst(){
  const st=rst.step;
  $('modal').innerHTML=`<div class="modal"><div class="sheet"><h2>Reset your password</h2>
- ${st==='email'?`<p>We will email a 6-digit code to the address on your account.</p><div class="field"><label>Email</label><input id="rse" value="${esc(rst.email)}" autocomplete="email"></div><button class="ok" onclick="sendReset()">Send code</button><button class="ok" style="background:#fff" onclick="closeModal()">Cancel</button>`
- :st==='code'?`<p>A code was sent to <b>${esc(rst.email)}</b>. Enter it below.</p><div class="field"><label>Code</label><input id="rsc" inputmode="numeric" maxlength="6"></div><button class="ok" onclick="checkReset()">Continue</button><button class="ok" style="background:#fff" onclick="forgot()">Start again</button>`
+ ${st==='email'?`<p>We will email a 6-digit code to the address on your account.</p><div class="field"><label>Email</label><input id="rse" value="${esc(rst.email)}" autocomplete="email"></div><button class="ok" onclick="sendReset()">Send code</button><button class="ok" style="background:#fff;color:#111;border-color:#c9c9c9" onclick="closeModal()">Cancel</button>`
+ :st==='code'?`<p>A code was sent to <b>${esc(rst.email)}</b>. Enter it below.</p><div class="field"><label>Code</label><input id="rsc" inputmode="numeric" maxlength="6"></div><button class="ok" onclick="checkReset()">Continue</button><button class="ok" style="background:#fff;color:#111;border-color:#c9c9c9" onclick="forgot()">Start again</button>`
  :`<p>Choose a new password for <b>${esc(rst.email)}</b>.</p><div class="field"><label>New password</label><input id="rsp" type="password" placeholder="At least 6 characters"></div><button class="ok" onclick="doReset()">Save password</button>`}</div></div>`;
 }
 async function sendReset(){
@@ -162,7 +170,7 @@ async function sendReset(){
  if(!s.users.some(x=>x.email===e))return toast('No account with that email.');
  rst.email=e;rst.code=String(Math.floor(Math.random()*900000)+100000);rst.step='code';drawRst();
  const ok=await mail('reset',e,{code:rst.code});
- toast(ok?'Code sent to '+e:'Mail not configured — your code is '+rst.code);
+ toast(ok?'Code sent to '+e:'Mail failed — your code is '+rst.code);
 }
 function checkReset(){if(($('rsc').value||'').trim()!==rst.code)return toast('That code does not match.');rst.step='new';drawRst();}
 function doReset(){
@@ -173,12 +181,12 @@ function doReset(){
 function logon(){
  reload();
  const e=($('em').value||'').trim().toLowerCase(),pw=$('pw').value,err=$('err');
- if(sessionStorage.getItem('hsbc_lock')){err.classList.add('on');err.textContent='Too many attempts. Reload the page to try again.';return;}
+ if(sessionStorage.getItem('aion_lock')){err.classList.add('on');err.textContent='Too many attempts. Reload the page to try again.';return;}
  if(!e){err.classList.add('on');err.textContent='Enter your email address.';return;}
  if(!pw){err.classList.add('on');err.textContent='Enter your password.';return;}
  const u=s.users.find(x=>x.email===e);
- if(!u||u.pass!==pw){const n=+(sessionStorage.getItem('hsbc_fail')||0)+1;sessionStorage.setItem('hsbc_fail',n);
-  if(n>=5){sessionStorage.setItem('hsbc_lock','1');err.classList.add('on');err.textContent='Too many attempts. Reload the page to try again.';return;}
+ if(!u||u.pass!==pw){const n=+(sessionStorage.getItem('aion_fail')||0)+1;sessionStorage.setItem('aion_fail',n);
+  if(n>=5){sessionStorage.setItem('aion_lock','1');err.classList.add('on');err.textContent='Too many attempts. Reload the page to try again.';return;}
   err.classList.add('on');err.textContent="Your details don't match our records. "+(5-n)+' attempt'+((5-n)===1?'':'s')+' remaining.';return;}
  if(isSusp(u.id)){showSusp(u);return;}
  otp={id:u.id,email:u.email,code:String(Math.floor(Math.random()*900000)+100000)};
@@ -198,18 +206,21 @@ function register(){
   const id='u'+Date.now(),iban=mkIban(),last=iban.replace(/\s/g,'').slice(-4);
   const rtn=String(Math.floor(Math.random()*900000000)+100000000),usAcct=String(Math.floor(Math.random()*90000000)+10000000);
   const u={id,role:'user',name:n,cust:String(Math.floor(Math.random()*90000000)+10000000),email:e,pass:pw,pin,frozen:{},blocked:false,suspended:false,
-   accounts:[{id:id+'a',label:'HSBC euro current account',kind:'current',cur:'EUR',iban,bic:'HSBCBEBB',last4:last,open:1500,blocked:false},
-             {id:id+'b',label:'HSBC dollar savings',kind:'savings',cur:'USD',routing:rtn,acct:usAcct,last4:usAcct.slice(-4),open:2500,blocked:false}],
+   accounts:[{id:id+'a',label:'Euro account',kind:'current',cur:'EUR',iban,bic:'AIONBEBB',last4:last,open:1500,blocked:false},
+             {id:id+'b',label:'Dollar account',kind:'savings',cur:'USD',routing:rtn,acct:usAcct,last4:usAcct.slice(-4),open:2500,blocked:false}],
    payees:[{id:id+'p1',rail:'sepa',name:'Marta Silva',iban:'DE89 3704 0044 0532 0130 00',bic:'COBADEFFXXX'},
            {id:id+'p2',rail:'ach',name:'Ellie Marsh',routing:'011401533',acct:'48291137'}],tx:[]};
-  s.users.push(u);save();
-  meId=id;sessionStorage.setItem('hsbc_sess',id);
+  s.users.push(u);
+  save();
+  const check=JSON.parse(localStorage.getItem(KEY)||'{"users":[]}');
+  if(!check.users||!check.users.some(x=>x.id===id)){err.classList.add('on');err.textContent='This browser blocked storage. Allow cookies and site data, then try again.';return;}
+  meId=id;sessionStorage.setItem('aion_sess',id);
   view='accounts';detail=null;mode='login';boot();
   toast('Welcome, '+n.split(/\s+/)[0]+'. Your account is open.');
   mail('welcome',e,{name:n,cust:u.cust});
  }catch(ex){const err=$('err');if(err){err.classList.add('on');err.textContent='Error: '+ex.message;}toast('Error: '+ex.message);}
 }
-function logoff(msg){if(me())toast(msg||'Signed off.');meId=null;sessionStorage.removeItem('hsbc_sess');detail=null;homeTab='Personal';view='home';mode='login';clearTimeout(idle);boot();}
+function logoff(msg){if(me())toast(msg||'Signed off.');meId=null;sessionStorage.removeItem('aion_sess');detail=null;homeTab='Personal';view='home';mode='login';clearTimeout(idle);boot();}
 function render(){
  const b=$('body');if(!b)return;const u=me();
  if(detail)return b.innerHTML=detailView();
@@ -219,7 +230,15 @@ function render(){
  if(view==='tx')b.innerHTML=txView(u);
  if(view==='cards')b.innerHTML=cardsView(u);
  if(view==='branches')b.innerHTML=branchView();
+ if(view==='security')b.innerHTML=securityView();
  if(view==='admin')b.innerHTML=adminView();
+}
+function securityView(){
+ return `<h1>Security</h1><div class="cust" style="margin-bottom:14px">How a sign-in is protected here, and what is not real.</div>
+ <div class="box"><h4 style="margin-bottom:8px">Two steps to sign in</h4><p class="cust" style="line-height:1.75">A password alone never opens an account. A 6-digit code goes to the address on file, and a 4-digit PIN is asked for before any payment leaves. Codes expire after five minutes, and five wrong passwords lock the form.</p></div>
+ <div class="box"><h4 style="margin-bottom:8px">Card controls</h4><p class="cust" style="line-height:1.75">Freeze takes effect immediately and blocks new payments on that account. Transfers attempted on a blocked account show as pending instead of completing.</p></div>
+ <div class="box"><h4 style="margin-bottom:8px">Where the data lives</h4><p class="cust" style="line-height:1.75">Balances, payees and statements sit in this browser's local storage rather than on a server. Clearing site data resets the demo to the seeded customers, and a different browser or private window starts empty.</p></div>
+ <div class="box"><h4 style="margin-bottom:8px">If something looks wrong</h4><p class="cust" style="line-height:1.75">A suspended account shows the risk notice at sign-in and stays shut until it is reactivated from the admin console.</p><button class="lnk" onclick="showContact()">Contact us</button></div>`;
 }
 function accountsView(u){
  const list=[...u.tx].sort((x,y)=>y.d.localeCompare(x.d)).slice(0,6);
@@ -290,7 +309,7 @@ function pendingView(){
 }
 function receiptView(){
  const u=me(),p=u.payees.find(x=>x.id===pay.pid),a=acct(u,pay.acc),ref=pay.rail==='ach'?p.routing:p.iban;
- return `<div class="rc"><div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
+ return `<div class="rc"><div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0C0D0B" stroke-width="2.4"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>
  <h1>Thank you</h1><p class="sub">Payment completed</p>
  <div class="row"><span>From</span><b>${esc(a.label)}</b></div><div class="row"><span>To</span><b>${esc(p.name)}</b></div>
  <div class="row"><span>Amount</span><b>${money(+pay.amt,a.cur)}</b></div>
@@ -331,12 +350,12 @@ function send(){
 }
 function askPin(){
  const u=me(),p=u.payees.find(x=>x.id===pay.pid),a=acct(u,pay.acc);
- $('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring" style="border-color:#DB0011"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#DB0011" stroke-width="1.8"><path d="M4 8h16v10H4z"/><path d="M4 12h16"/></svg></div>
+ $('modal').innerHTML=`<div class="modal"><div class="sheet"><div class="ring"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0C0D0B" stroke-width="1.8"><path d="M4 8h16v10H4z"/><path d="M4 12h16"/></svg></div>
  <h2>Confirm transfer</h2>
  <p>Enter your 4-digit transaction PIN to send <b>${money(+pay.amt,a.cur)}</b> to <b>${esc(p.name)}</b>.</p>
  <div class="field"><label>Transaction PIN</label><input id="pinIn" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
  <button class="ok" onclick="commitSend()">Pay ${money(+pay.amt,a.cur)}</button>
- <button class="ok" style="background:#fff" onclick="cancelPin()">Cancel</button></div></div>`;
+ <button class="ok" style="background:#fff;color:#111;border-color:#c9c9c9" onclick="cancelPin()">Cancel</button></div></div>`;
  setTimeout(()=>{const i=$('pinIn');if(i)i.focus();},60);
 }
 function cancelPin(){closeModal();const b=$('sendBtn');if(b)b.disabled=false;}
@@ -385,7 +404,7 @@ function cardsView(u){
  return `<h1>Manage cards</h1><div class="cust" style="margin-bottom:10px">Freeze takes effect immediately.</div>
  ${u.accounts.map(a=>`<div class="cardvis ${u.frozen[a.id]?'frozen':''}">
  <div class="fz" onclick="u.frozen['${a.id}']=!u.frozen['${a.id}'];save();render();toast('${esc(a.label)} '+(u.frozen['${a.id}']?'frozen':'unfrozen'))">${u.frozen[a.id]?'Unfreeze':'Freeze'}</div>
- <svg viewBox="0 0 40 40" width="16" height="16"><polygon points="0,20 13,7 13,33" fill="#DB0011"/><polygon points="40,20 27,7 27,33" fill="#DB0011"/></svg>
+ <span class="mark sm">A</span>
  <div class="num">•••• •••• •••• ${esc(a.last4)}</div>
  <div class="meta"><span>${esc(u.name.toUpperCase())}</span><span>${a.cur}</span></div></div>
  <div class="cust" style="margin:0 0 12px">${esc(a.label)} · ${u.frozen[a.id]?'Frozen':'Active'}</div>`).join('')||'<div class="cust">No cards yet.</div>'}`;
